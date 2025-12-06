@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Первая помощь при неотложных состояниях</title>
+    <style>
+        :root {
+            --primary: #dc3545;
+            --primary-light: #f8d7da;
+            --secondary: #0d6efd;
+            --success: #198754;
+            --warning: #ffc107;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --border-radius: 10px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header h1::before {
+            content: "🩺";
+            font-size: 2.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .theory-section h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .theory-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .theory-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .theory-card ul {
+            padding-left: 20px;
+        }
+        
+        .theory-card li {
+            margin-bottom: 8px;
+        }
+        
+        .important-note {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--dark);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .task-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .task-card.active {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--secondary);
+            background: #e7f1ff;
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: #e7f1ff;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background: #d1e7dd;
+        }
+        
+        .option.incorrect {
+            border-color: var(--primary);
+            background: #f8d7da;
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .input-answer:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .ordering-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .ordering-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.2s ease;
+        }
+        
+        .ordering-item:hover {
+            border-color: var(--secondary);
+        }
+        
+        .order-number {
+            background: var(--secondary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        
+        .order-text {
+            flex: 1;
+        }
+        
+        .order-controls {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .move-btn {
+            background: var(--warning);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+        
+        .move-btn:hover:not(:disabled) {
+            background: #e0a800;
+        }
+        
+        .move-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .true-false-container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .true-false-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            background: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .true-false-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .true-btn {
+            color: var(--success);
+        }
+        
+        .true-btn.selected {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .false-btn {
+            color: var(--primary);
+        }
+        
+        .false-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e7f1ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #dee2e6;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0b5ed7;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #157347;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-warning:hover {
+            background: #ffca2c;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0% 0%, #e9ecef 0% 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .score-text {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .result-details {
+            text-align: left;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .theory-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .true-false-container {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Первая помощь при неотложных состояниях</h1>
+            <p>Интерактивный учебный модуль для 9 класса</p>
+        </header>
+        
+        <section class="theory-section" id="theory-section">
+            <h2>📌 Основные положения первой помощи</h2>
+            <div class="important-note">
+                <strong>⚠️ Важно:</strong> Первая помощь оказывается до прибытия медицинских работников. 
+                Главное правило — <strong>НЕ НАВРЕДИ</strong>! Всегда сначала обеспечьте безопасность для себя и пострадавшего.
+            </div>
+            
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h3>🔸 Кто может оказывать первую помощь?</h3>
+                    <ul>
+                        <li><strong>Обязаны:</strong> сотрудники полиции, МЧС, пожарной охраны, спасатели, военнослужащие</li>
+                        <li><strong>Могут:</strong> водители, любой гражданин РФ при наличии подготовки</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-card">
+                    <h3>💥 Травматический шок</h3>
+                    <ul>
+                        <li><strong>Причина:</strong> тяжелая травма + массивная кровопотеря</li>
+                        <li><strong>Симптомы:</strong> бледность, холодный пот, частый пульс, снижение давления</li>
+                        <li><strong>Действия:</strong> остановить кровотечение, приподнять ноги, согреть, вызвать скорую</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-card">
+                    <h3>❤️ Сердечно-сосудистые катастрофы</h3>
+                    <ul>
+                        <li><strong>ОСН:</strong> полусидячее положение, доступ воздуха, покой</li>
+                        <li><strong>Инсульт (тест У.Д.А.Р.):</strong> Улыбка, Движение, Артикуляция, Решение</li>
+                        <li><strong>Действия:</strong> срочный вызов 103/112, уложить с приподнятой головой, повернуть набок</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-card">
+                    <h3>📞 Алгоритм действий в ЧС</h3>
+                    <ol>
+                        <li>Безопасность для себя и пострадавшего</li>
+                        <li>Вызов 112 или 103</li>
+                        <li>Оценка состояния (сознание, дыхание, пульс)</li>
+                        <li>Оказание помощи по ситуации</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        
+        <section class="test-section">
+            <div class="test-header">
+                <h2>🧪 Проверка знаний</h2>
+                <div class="score-display">
+                    <span id="current-score">0</span> / <span id="total-score">0</span> баллов
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div id="tasks-container">
+                <!-- Задачи будут загружены здесь -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-warning" id="reset-btn" onclick="resetTest()">Начать заново</button>
+                <button class="btn btn-success" id="check-btn" onclick="checkAllAnswers()" disabled>Проверить все ответы</button>
+            </div>
+        </section>
+        
+        <div class="results" id="results">
+            <div class="score-circle">
+                <div class="score-value" id="final-score">0%</div>
+            </div>
+            <h2 class="score-text" id="result-title">Результат</h2>
+            <div class="result-details" id="result-details"></div>
+            <button class="btn btn-primary" onclick="resetTest()">Пройти ещё раз</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // БАНК ВОПРОСОВ НА ОСНОВЕ КОНСПЕКТА
+        // ============================================
+        const tasksBank = [
+            {
+                id: 1,
+                type: "single",
+                question: "Какова главная цель первой помощи?",
+                options: [
+                    "Полное излечение пострадавшего",
+                    "Сохранить жизнь и здоровье до прибытия медиков",
+                    "Установить точный диагноз",
+                    "Заменить профессиональную медицинскую помощь"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Цель первой помощи — сохранить жизнь и здоровье пострадавшего, предотвратить развитие осложнений до прибытия медицинских работников. Это определено в Приказе Минздрава РФ."
+            },
+            {
+                id: 2,
+                type: "single",
+                question: "Кто ОБЯЗАН оказывать первую помощь по закону РФ?",
+                options: [
+                    "Только медицинские работники",
+                    "Любой гражданин, оказавшийся рядом",
+                    "Сотрудники полиции, МЧС, пожарной охраны, спасатели",
+                    "Только родственники пострадавшего"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "По закону РФ первую помощь обязаны оказывать сотрудники полиции, МЧС, пожарной охраны, спасатели, военнослужащие. Обычные граждане могут оказывать первую помощь при наличии подготовки."
+            },
+            {
+                id: 3,
+                type: "single",
+                question: "Какой симптом является главным при травматическом шоке?",
+                options: [
+                    "Повышенная температура тела",
+                    "Сильная головная боль",
+                    "Слабый, нитевидный и очень частый пульс",
+                    "Покраснение кожных покровов"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "При травматическом шоке пульс становится слабым, нитевидным и очень частым — это признак того, что сердце пытается компенсировать потерю крови."
+            },
+            {
+                id: 4,
+                type: "single",
+                question: "Что означает буква 'У' в тесте У.Д.А.Р. для определения инсульта?",
+                options: [
+                    "Уровень давления",
+                    "Улыбка (асимметрия лица)",
+                    "Уровень сознания",
+                    "Учащенное сердцебиение"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "В тесте У.Д.А.Р.: У — Улыбка (уголок рта опущен или перекошен), Д — Движение (не может поднять обе руки), А — Артикуляция (речь неразборчива), Р — Решение (срочно вызвать помощь)."
+            },
+            {
+                id: 5,
+                type: "single",
+                question: "Какое положение рекомендуется при острой сердечной недостаточности (ОСН)?",
+                options: [
+                    "Лежа на животе",
+                    "Лежа с приподнятыми ногами",
+                    "Полусидячее с опущенными ногами",
+                    "Лежа на боку"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "При ОСН рекомендуется полусидячее положение с опущенными ногами — это уменьшает приток крови к сердцу и облегчает его работу."
+            },
+            {
+                id: 6,
+                type: "single",
+                question: "Что НЕЛЬЗЯ делать при травматическом шоке?",
+                options: [
+                    "Давать пить при травмах живота",
+                    "Остановить кровотечение",
+                    "Согреть пострадавшего",
+                    "Приподнять ноги (если нет травм таза)"
+                ],
+                correct: 0,
+                points: 10,
+                explanation: "При травматическом шоке НЕЛЬЗЯ давать пить при травмах живота. Можно: остановить кровотечение, согреть, приподнять ноги (если нет травм таза/позвоночника)."
+            },
+            {
+                id: 7,
+                type: "multiple",
+                question: "Какие состояния требуют оказания первой помощи (по Приказу Минздрава РФ)?",
+                options: [
+                    "Отсутствие сознания, остановка дыхания/кровообращения",
+                    "Наружные кровотечения",
+                    "Повышенное артериальное давление",
+                    "Инородные тела в дыхательных путях",
+                    "Травмы, ожоги, отморожения"
+                ],
+                correct: [0, 1, 3, 4],
+                points: 15,
+                explanation: "По Приказу Минздрава РФ первая помощь оказывается при: отсутствии сознания, остановке дыхания/кровообращения, наружных кровотечениях, инородных телах в дыхательных путях, травмах, ожогах, отморожениях, отравлениях."
+            },
+            {
+                id: 8,
+                type: "multiple",
+                question: "Какие симптомы характерны для травматического шока?",
+                options: [
+                    "Бледные, холодные, липкие кожные покровы",
+                    "Дыхание частое и поверхностное",
+                    "Повышенное артериальное давление",
+                    "Снижение артериального давления",
+                    "Учащенный и слабый пульс"
+                ],
+                correct: [0, 1, 3, 4],
+                points: 15,
+                explanation: "Симптомы травматического шока: бледные, холодные, липкие кожные покровы; частое и поверхностное дыхание; снижение АД; учащенный и слабый (нитевидный) пульс."
+            },
+            {
+                id: 9,
+                type: "multiple",
+                question: "Что необходимо сделать при оказании первой помощи при инсульте?",
+                options: [
+                    "Срочно вызвать скорую помощь (103 или 112)",
+                    "Уложить больного с приподнятой головой",
+                    "Повернуть голову набок",
+                    "Дать воду или лекарства",
+                    "Обеспечить полный покой"
+                ],
+                correct: [0, 1, 2, 4],
+                points: 15,
+                explanation: "При инсульте: 1) вызвать скорую, 2) уложить с приподнятой головой, 3) повернуть голову набок (профилактика аспирации), 4) обеспечить покой. Не давать пить/есть до осмотра врачом."
+            },
+            {
+                id: 10,
+                type: "multiple",
+                question: "Какие номера экстренных служб можно использовать в РФ?",
+                options: [
+                    "101 — пожарная служба",
+                    "102 — полиция",
+                    "103 — скорая медицинская помощь",
+                    "104 — газовая служба",
+                    "112 — единый номер экстренных служб"
+                ],
+                correct: [2, 4],
+                points: 15,
+                explanation: "В РФ: 101 — пожарная, 102 — полиция, 103 — скорая, 104 — газовая служба, 112 — единый номер экстренных служб. Для вызова скорой можно использовать 103 или 112."
+            },
+            {
+                id: 11,
+                type: "multiple",
+                question: "Какие действия относятся к правилам первой помощи при травматическом шоке?",
+                options: [
+                    "Остановить кровотечение (главный фактор!)",
+                    "Дать обезболивающее",
+                    "Положить, приподнять ноги (если нет травм таза/позвоночника)",
+                    "Согреть и обеспечить покой",
+                    "Немедленно транспортировать в больницу"
+                ],
+                correct: [0, 2, 3],
+                points: 15,
+                explanation: "При травматическом шоке: остановить кровотечение, положить с приподнятыми ногами (если нет противопоказаний), согреть, обеспечить покой. Не давать лекарства, не перемещать без необходимости."
+            },
+            {
+                id: 12,
+                type: "input",
+                question: "Какой главный принцип первой помощи, который должен помнить каждый оказывающий помощь? (два слова)",
+                correct: ["не навреди", "не навредить", "не вреди"],
+                points: 10,
+                explanation: "Главное правило первой помощи — 'НЕ НАВРЕДИ'! Всегда сначала обеспечьте безопасность для себя и пострадавшего."
+            },
+            {
+                id: 13,
+                type: "input",
+                question: "Как называется комплекс срочных мероприятий, проводимых пострадавшему до прибытия медицинских работников?",
+                correct: ["первая помощь", "первая медицинская помощь", "доврачебная помощь"],
+                points: 10,
+                explanation: "Первая помощь — это комплекс срочных мероприятий, проводимых пострадавшему или больному до прибытия медицинских работников."
+            },
+            {
+                id: 14,
+                type: "input",
+                question: "Какой тест используется для быстрого определения инсульта? (буквенная аббревиатура)",
+                correct: ["УДАР", "У.Д.А.Р."],
+                points: 10,
+                explanation: "Для определения инсульта используется тест У.Д.А.Р.: Улыбка, Движение, Артикуляция, Решение."
+            },
+            {
+                id: 15,
+                type: "input",
+                question: "Какой тип инсульта возникает при закупорке сосуда?",
+                correct: ["ишемический", "ишемический инсульт"],
+                points: 10,
+                explanation: "Ишемический инсульт возникает при закупорке сосуда тромбом. Геморрагический — при кровоизлиянии в мозг."
+            },
+            {
+                id: 16,
+                type: "ordering",
+                question: "Расставьте в правильном порядке действия при оказании первой помощи в ЧС:",
+                items: [
+                    "Оценить состояние пострадавшего",
+                    "Оказать помощь в зависимости от состояния",
+                    "Устранить угрозу для себя и пострадавшего",
+                    "Вызвать экстренные службы (112 или 103)"
+                ],
+                correctOrder: [2, 3, 0, 1],
+                points: 20,
+                explanation: "Правильный порядок: 1) Безопасность — устранить угрозу; 2) Вызов — позвонить 112/103; 3) Оценка — проверить сознание, дыхание, пульс; 4) Помощь — оказать помощь по ситуации."
+            },
+            {
+                id: 17,
+                type: "ordering",
+                question: "Расставьте в правильной последовательности этапы оказания помощи при травматическом шоке:",
+                items: [
+                    "Согреть пострадавшего (укрыть одеялом)",
+                    "Положить пострадавшего, приподнять ноги",
+                    "Остановить кровотечение",
+                    "Вызвать скорую помощь"
+                ],
+                correctOrder: [2, 1, 0, 3],
+                points: 20,
+                explanation: "Главное при шоке — остановить кровотечение! Затем: уложить с приподнятыми ногами (если нет травм), согреть, вызвать скорую."
+            },
+            {
+                id: 18,
+                type: "ordering",
+                question: "Расположите в правильном порядке пункты теста У.Д.А.Р. для определения инсульта:",
+                items: [
+                    "Артикуляция — проверить речь",
+                    "Улыбка — оценить симметричность",
+                    "Решение — срочно вызвать помощь",
+                    "Движение — проверить подъем обеих рук"
+                ],
+                correctOrder: [1, 3, 0, 2],
+                points: 20,
+                explanation: "Правильный порядок теста У.Д.А.Р.: У — Улыбка (симметричность), Д — Движение (подъем рук), А — Артикуляция (речь), Р — Решение (вызов помощи)."
+            },
+            {
+                id: 19,
+                type: "true_false",
+                question: "При травматическом шоке пострадавшему нужно дать воды, чтобы восполнить потерю жидкости.",
+                correct: false,
+                points: 10,
+                explanation: "НЕВЕРНО. При травматическом шоке НЕЛЬЗЯ давать пить, особенно при травмах живота. Это может ухудшить состояние."
+            },
+            {
+                id: 20,
+                type: "true_false",
+                question: "При острой сердечной недостаточности (ОСН) пострадавшего нужно уложить с приподнятыми ногами.",
+                correct: false,
+                points: 10,
+                explanation: "НЕВЕРНО. При ОСН рекомендуется полусидячее положение с опущенными ногами — это уменьшает приток крови к сердцу. Приподнятые ноги увеличат нагрузку на сердце."
+            }
+        ];
+
+        // ============================================
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // ============================================
+        const state = {
+            tasks: [],
+            currentTask: 0,
+            answers: {},
+            totalScore: 0,
+            maxScore: 0,
+            checked: false
+        };
+
+        // ============================================
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ============================================
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================================
+        // УЛУЧШЕННАЯ ФУНКЦИЯ ВЫБОРА СЛУЧАЙНЫХ ВОПРОСОВ
+        // ============================================
+        function selectRandomTasks(bank, min = 8, max = 10) {
+            // 1. Определяем количество вопросов для этого прохождения
+            const count = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            // 2. Гарантируем хотя бы один вопрос каждого типа
+            const types = ['single', 'multiple', 'input', 'ordering', 'true_false'];
+            const questionsByType = {};
+            
+            types.forEach(type => {
+                questionsByType[type] = bank.filter(task => task.type === type);
+            });
+            
+            // 3. Выбираем по одному вопросу каждого типа
+            const selectedTasks = [];
+            types.forEach(type => {
+                if (questionsByType[type].length > 0) {
+                    const randomIndex = Math.floor(Math.random() * questionsByType[type].length);
+                    selectedTasks.push(questionsByType[type][randomIndex]);
+                    // Удаляем выбранный вопрос из доступных
+                    questionsByType[type].splice(randomIndex, 1);
+                }
+            });
+            
+            // 4. Выбираем оставшиеся вопросы случайным образом
+            const remainingQuestions = bank.filter(task => 
+                !selectedTasks.some(selected => selected.id === task.id)
+            );
+            
+            // Перемешиваем оставшиеся вопросы
+            for (let i = remainingQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remainingQuestions[i], remainingQuestions[j]] = [remainingQuestions[j], remainingQuestions[i]];
+            }
+            
+            // 5. Добавляем оставшиеся вопросы до нужного количества
+            const needed = count - selectedTasks.length;
+            if (needed > 0) {
+                selectedTasks.push(...remainingQuestions.slice(0, needed));
+            }
+            
+            // 6. Перемешиваем окончательный список
+            for (let i = selectedTasks.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [selectedTasks[i], selectedTasks[j]] = [selectedTasks[j], selectedTasks[i]];
+            }
+            
+            // 7. Для ordering задач перемешиваем порядок элементов
+            selectedTasks.forEach(task => {
+                if (task.type === 'ordering') {
+                    task.shuffledOrder = shuffleOrderingTask(task);
+                    task.userOrder = [...task.shuffledOrder];
+                }
+            });
+            
+            return selectedTasks;
+        }
+
+        // ============================================
+        // ИСПРАВЛЕННЫЕ ФУНКЦИИ ДЛЯ ORDERING
+        // ============================================
+        function shuffleOrderingTask(task) {
+            if (!task.items || task.items.length <= 1) {
+                return task.correctOrder ? [...task.correctOrder] : [0];
+            }
+            
+            const indices = Array.from({length: task.items.length}, (_, i) => i);
+            let shuffled = [...indices];
+            let attempts = 0;
+            const maxAttempts = 100;
+            
+            do {
+                // Алгоритм Фишера-Йетса
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                attempts++;
+            } while (
+                task.correctOrder && 
+                JSON.stringify(shuffled) === JSON.stringify(task.correctOrder) && 
+                attempts < maxAttempts
+            );
+            
+            return shuffled;
+        }
+
+        function initOrderingHandlers(taskElement, task) {
+            const container = taskElement.querySelector('.ordering-container');
+            if (!container) return;
+
+            // Инициализация обработчиков
+            setupOrderingEventListeners(container, task.id);
+            updateOrderingButtons(container);
+        }
+
+        function setupOrderingEventListeners(container, taskId) {
+            // Обработчик делегирования событий
+            container.addEventListener('click', function(e) {
+                const moveBtn = e.target.closest('.move-btn');
+                if (!moveBtn || moveBtn.disabled) return;
+
+                const item = moveBtn.closest('.ordering-item');
+                const items = Array.from(container.children);
+                const currentIndex = items.indexOf(item);
+                const direction = moveBtn.classList.contains('up') ? -1 : 1;
+                const newIndex = currentIndex + direction;
+
+                // Проверка границ
+                if (newIndex >= 0 && newIndex < items.length) {
+                    moveOrderingItem(container, currentIndex, newIndex, taskId);
+                }
+            });
+        }
+
+        function moveOrderingItem(container, fromIndex, toIndex, taskId) {
+            const items = Array.from(container.children);
+            
+            // Получаем текущий порядок из data-атрибутов
+            const currentOrder = items.map(item => 
+                parseInt(item.dataset.originalIndex)
+            );
+            
+            // Меняем местами элементы в массиве
+            const temp = currentOrder[fromIndex];
+            currentOrder.splice(fromIndex, 1);
+            currentOrder.splice(toIndex, 0, temp);
+            
+            // Перестраиваем DOM в новом порядке
+            rebuildOrderingDOM(container, currentOrder, taskId);
+            
+            // Сохраняем ответ
+            saveAnswer(taskId, currentOrder);
+            
+            // Обновляем UI
+            updateOrderingUI(container);
+        }
+
+        function rebuildOrderingDOM(container, newOrder, taskId) {
+            const taskCard = container.closest('.task-card');
+            const taskIdNum = parseInt(taskCard.dataset.taskId);
+            const task = state.tasks.find(t => t.id === taskIdNum);
+            
+            if (!task) return;
+            
+            // Сохраняем текущее состояние контейнера
+            const parent = container.parentNode;
+            const newContainer = document.createElement('div');
+            newContainer.className = 'ordering-container';
+            newContainer.dataset.taskId = taskId;
+            
+            // Создаем элементы в новом порядке
+            newOrder.forEach((itemIndex, position) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'ordering-item';
+                itemDiv.dataset.originalIndex = itemIndex;
+                
+                itemDiv.innerHTML = `
+                    <div class="order-number">${position + 1}</div>
+                    <div class="order-text">${escapeHtml(task.items[itemIndex])}</div>
+                    <div class="order-controls">
+                        <button type="button" class="move-btn up" 
+                                ${position === 0 ? 'disabled' : ''}
+                                title="Поднять выше">
+                            ↑
+                        </button>
+                        <button type="button" class="move-btn down"
+                                ${position === newOrder.length - 1 ? 'disabled' : ''}
+                                title="Опустить ниже">
+                            ↓
+                        </button>
+                    </div>
+                `;
+                
+                newContainer.appendChild(itemDiv);
+            });
+            
+            // Заменяем старый контейнер на новый
+            parent.replaceChild(newContainer, container);
+            
+            // Повторно инициализируем обработчики
+            setupOrderingEventListeners(newContainer, taskId);
+        }
+
+        function updateOrderingUI(container) {
+            const items = container.querySelectorAll('.ordering-item');
+            
+            items.forEach((item, index) => {
+                // Обновляем номер
+                const numberEl = item.querySelector('.order-number');
+                if (numberEl) {
+                    numberEl.textContent = index + 1;
+                }
+                
+                // Обновляем кнопки
+                const upBtn = item.querySelector('.up');
+                const downBtn = item.querySelector('.down');
+                
+                if (upBtn) upBtn.disabled = index === 0;
+                if (downBtn) downBtn.disabled = index === items.length - 1;
+            });
+        }
+
+        // ============================================
+        // ОСНОВНЫЕ ФУНКЦИИ ПРИЛОЖЕНИЯ
+        // ============================================
+        function initTest() {
+            // Выбираем случайные задания
+            state.tasks = selectRandomTasks(tasksBank);
+            state.currentTask = 0;
+            state.answers = {};
+            state.totalScore = 0;
+            state.checked = false;
+            
+            // Рассчитываем максимальный балл
+            state.maxScore = state.tasks.reduce((sum, task) => sum + task.points, 0);
+            
+            // Обновляем интерфейс
+            updateScoreDisplay();
+            renderTasks();
+            updateProgressBar();
+            
+            // Скрываем результаты
+            document.getElementById('results').classList.remove('show');
+            
+            // Блокируем кнопку проверки
+            document.getElementById('check-btn').disabled = true;
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+            
+            state.tasks.forEach((task, index) => {
+                const taskElement = createTaskElement(task, index);
+                container.appendChild(taskElement);
+            });
+            
+            // Инициализируем обработчики для ordering задач
+            state.tasks.forEach(task => {
+                if (task.type === 'ordering') {
+                    const taskElement = document.querySelector(`.task-card[data-task-id="${task.id}"]`);
+                    if (taskElement) {
+                        initOrderingHandlers(taskElement, task);
+                    }
+                }
+            });
+            
+            updateCheckButton();
+        }
+
+        function createTaskElement(task, index) {
+            const taskElement = document.createElement('div');
+            taskElement.className = 'task-card';
+            taskElement.dataset.taskId = task.id;
+            
+            if (index === state.currentTask) {
+                taskElement.classList.add('active');
+            }
+            
+            let content = `
+                <div class="question-text">${index + 1}. ${escapeHtml(task.question)}</div>
+                <div class="options-container">
+            `;
+            
+            switch (task.type) {
+                case 'single':
+                    task.options.forEach((option, optIndex) => {
+                        const isSelected = state.answers[task.id] === optIndex;
+                        content += `
+                            <div class="option ${isSelected ? 'selected' : ''}" 
+                                 onclick="selectSingle(${task.id}, ${optIndex})">
+                                ${escapeHtml(option)}
+                            </div>
+                        `;
+                    });
+                    break;
+                    
+                case 'multiple':
+                    task.options.forEach((option, optIndex) => {
+                        const isSelected = state.answers[task.id]?.includes(optIndex);
+                        content += `
+                            <div class="option ${isSelected ? 'selected' : ''}" 
+                                 onclick="selectMultiple(${task.id}, ${optIndex})">
+                                ${escapeHtml(option)}
+                            </div>
+                        `;
+                    });
+                    break;
+                    
+                case 'input':
+                    const answer = state.answers[task.id] || '';
+                    content += `
+                        <input type="text" class="input-answer" 
+                               value="${escapeHtml(answer)}"
+                               oninput="saveInput(${task.id}, this.value)"
+                               placeholder="Введите ваш ответ...">
+                    `;
+                    break;
+                    
+                case 'ordering':
+                    const order = task.shuffledOrder || Array.from({length: task.items.length}, (_, i) => i);
+                    content += '<div class="ordering-container" data-task-id="' + task.id + '">';
+                    
+                    order.forEach((itemIndex, position) => {
+                        content += `
+                            <div class="ordering-item" data-original-index="${itemIndex}">
+                                <div class="order-number">${position + 1}</div>
+                                <div class="order-text">${escapeHtml(task.items[itemIndex])}</div>
+                                <div class="order-controls">
+                                    <button type="button" class="move-btn up" 
+                                            ${position === 0 ? 'disabled' : ''}
+                                            title="Поднять выше">
+                                        ↑
+                                    </button>
+                                    <button type="button" class="move-btn down"
+                                            ${position === order.length - 1 ? 'disabled' : ''}
+                                            title="Опустить ниже">
+                                        ↓
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    content += '</div>';
+                    break;
+                    
+                case 'true_false':
+                    const tfAnswer = state.answers[task.id];
+                    content += `
+                        <div class="true-false-container">
+                            <button type="button" class="true-false-btn true-btn ${tfAnswer === true ? 'selected' : ''}"
+                                    onclick="selectTrueFalse(${task.id}, true)">
+                                Верно
+                            </button>
+                            <button type="button" class="true-false-btn false-btn ${tfAnswer === false ? 'selected' : ''}"
+                                    onclick="selectTrueFalse(${task.id}, false)">
+                                Неверно
+                            </button>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            content += `</div>`;
+            
+            // Добавляем объяснение (будет показано после проверки)
+            if (state.checked) {
+                const isCorrect = checkTaskAnswer(task);
+                content += `
+                    <div class="explanation show">
+                        <strong>${isCorrect ? '✅ Верно!' : '❌ Неверно'}</strong><br>
+                        ${escapeHtml(task.explanation)}
+                    </div>
+                `;
+            } else {
+                content += `<div class="explanation"></div>`;
+            }
+            
+            taskElement.innerHTML = content;
+            return taskElement;
+        }
+
+        function saveAnswer(taskId, answer) {
+            state.answers[taskId] = answer;
+            updateCheckButton();
+        }
+
+        function selectSingle(taskId, optionIndex) {
+            if (state.checked) return;
+            saveAnswer(taskId, optionIndex);
+            
+            // Обновляем отображение
+            const taskElement = document.querySelector(`.task-card[data-task-id="${taskId}"]`);
+            const options = taskElement.querySelectorAll('.option');
+            
+            options.forEach((opt, idx) => {
+                opt.classList.toggle('selected', idx === optionIndex);
+            });
+        }
+
+        function selectMultiple(taskId, optionIndex) {
+            if (state.checked) return;
+            
+            if (!state.answers[taskId]) {
+                state.answers[taskId] = [];
+            }
+            
+            const answers = state.answers[taskId];
+            const index = answers.indexOf(optionIndex);
+            
+            if (index === -1) {
+                answers.push(optionIndex);
+            } else {
+                answers.splice(index, 1);
+            }
+            
+            // Обновляем отображение
+            const taskElement = document.querySelector(`.task-card[data-task-id="${taskId}"]`);
+            const option = taskElement.querySelectorAll('.option')[optionIndex];
+            option.classList.toggle('selected', answers.includes(optionIndex));
+            
+            updateCheckButton();
+        }
+
+        function saveInput(taskId, value) {
+            saveAnswer(taskId, value.trim().toLowerCase());
+        }
+
+        function selectTrueFalse(taskId, value) {
+            if (state.checked) return;
+            saveAnswer(taskId, value);
+            
+            // Обновляем отображение
+            const taskElement = document.querySelector(`.task-card[data-task-id="${taskId}"]`);
+            const trueBtn = taskElement.querySelector('.true-btn');
+            const falseBtn = taskElement.querySelector('.false-btn');
+            
+            trueBtn.classList.toggle('selected', value === true);
+            falseBtn.classList.toggle('selected', value === false);
+        }
+
+        function updateCheckButton() {
+            const allAnswered = state.tasks.every(task => {
+                if (task.type === 'multiple') {
+                    return state.answers[task.id] && state.answers[task.id].length > 0;
+                }
+                return state.answers[task.id] !== undefined && state.answers[task.id] !== '';
+            });
+            
+            document.getElementById('check-btn').disabled = !allAnswered || state.checked;
+        }
+
+        function checkTaskAnswer(task) {
+            const userAnswer = state.answers[task.id];
+            
+            if (userAnswer === undefined) return false;
+            
+            switch (task.type) {
+                case 'single':
+                    return userAnswer === task.correct;
+                    
+                case 'multiple':
+                    if (!Array.isArray(userAnswer) || userAnswer.length !== task.correct.length) {
+                        return false;
+                    }
+                    return userAnswer.every(ans => task.correct.includes(ans)) && 
+                           task.correct.every(ans => userAnswer.includes(ans));
+                    
+                case 'input':
+                    return task.correct.some(correctAns => 
+                        userAnswer.toLowerCase() === correctAns.toLowerCase()
+                    );
+                    
+                case 'ordering':
+                    return JSON.stringify(userAnswer) === JSON.stringify(task.correctOrder);
+                    
+                case 'true_false':
+                    return userAnswer === task.correct;
+                    
+                default:
+                    return false;
+            }
+        }
+
+        function checkAllAnswers() {
+            if (state.checked) return;
+            
+            state.checked = true;
+            state.totalScore = 0;
+            
+            // Проверяем все задания и подсчитываем баллы
+            state.tasks.forEach(task => {
+                const isCorrect = checkTaskAnswer(task);
+                if (isCorrect) {
+                    state.totalScore += task.points;
+                }
+                
+                // Обновляем отображение задания
+                const taskElement = document.querySelector(`.task-card[data-task-id="${task.id}"]`);
+                
+                // Добавляем классы правильности для вариантов ответов
+                if (task.type === 'single' || task.type === 'multiple') {
+                    const options = taskElement.querySelectorAll('.option');
+                    options.forEach((opt, idx) => {
+                        const isCorrectOption = task.type === 'single' 
+                            ? idx === task.correct 
+                            : task.correct.includes(idx);
+                        
+                        const isSelected = task.type === 'single'
+                            ? state.answers[task.id] === idx
+                            : state.answers[task.id]?.includes(idx);
+                        
+                        if (isCorrectOption && isSelected) {
+                            opt.classList.add('correct');
+                        } else if (isSelected && !isCorrectOption) {
+                            opt.classList.add('incorrect');
+                        } else if (isCorrectOption && !isSelected) {
+                            opt.classList.add('correct');
+                            opt.classList.remove('selected');
+                        }
+                    });
+                }
+                
+                // Показываем объяснение
+                const explanation = taskElement.querySelector('.explanation');
+                explanation.innerHTML = `
+                    <strong>${isCorrect ? '✅ Верно!' : '❌ Неверно'}</strong><br>
+                    ${escapeHtml(task.explanation)}
+                `;
+                explanation.classList.add('show');
+            });
+            
+            updateScoreDisplay();
+            showResults();
+            document.getElementById('check-btn').disabled = true;
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = state.totalScore;
+            document.getElementById('total-score').textContent = state.maxScore;
+        }
+
+        function updateProgressBar() {
+            const answeredCount = Object.keys(state.answers).length;
+            const totalCount = state.tasks.length;
+            const progress = (answeredCount / totalCount) * 100;
+            
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+
+        function showResults() {
+            const percentage = Math.round((state.totalScore / state.maxScore) * 100);
+            const results = document.getElementById('results');
+            const finalScore = document.getElementById('final-score');
+            const resultTitle = document.getElementById('result-title');
+            const resultDetails = document.getElementById('result-details');
+            
+            finalScore.textContent = `${percentage}%`;
+            
+            let title = '';
+            if (percentage >= 90) title = 'Отлично! 🎉';
+            else if (percentage >= 70) title = 'Хорошо! 👍';
+            else if (percentage >= 50) title = 'Удовлетворительно';
+            else title = 'Нужно повторить материал 📚';
+            
+            resultTitle.textContent = title;
+            
+            // Анимируем круговую диаграмму
+            const scoreCircle = document.querySelector('.score-circle');
+            scoreCircle.style.background = `conic-gradient(var(--success) 0% ${percentage}%, #e9ecef ${percentage}% 100%)`;
+            
+            // Заполняем детали
+            let detailsHTML = '';
+            state.tasks.forEach((task, index) => {
+                const isCorrect = checkTaskAnswer(task);
+                detailsHTML += `
+                    <div class="detail-item">
+                        <span>Вопрос ${index + 1}</span>
+                        <span>${isCorrect ? `+${task.points} баллов` : '0 баллов'}</span>
+                    </div>
+                `;
+            });
+            
+            detailsHTML += `
+                <div class="detail-item" style="font-weight: bold; border-top: 2px solid var(--dark);">
+                    <span>Итого:</span>
+                    <span>${state.totalScore} / ${state.maxScore} баллов</span>
+                </div>
+            `;
+            
+            resultDetails.innerHTML = detailsHTML;
+            results.classList.add('show');
+            
+            // Прокручиваем к результатам
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            initTest();
+        }
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initTest();
+            
+            // Добавляем обработчик для обновления прогресса при ответах
+            document.addEventListener('click', function() {
+                setTimeout(updateProgressBar, 100);
+            });
+            
+            // Добавляем обработчик ввода для текстовых полей
+            document.addEventListener('input', function() {
+                setTimeout(updateProgressBar, 100);
+            });
+        });
+    </script>
+</body>
+</html>
